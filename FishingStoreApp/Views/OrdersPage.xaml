@@ -1,0 +1,63 @@
+﻿<Page x:Class="FishingStoreApp.Views.OrdersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Заказы">
+
+    <Grid Background="{StaticResource MainBackgroundBrush}">
+        <Border Margin="20"
+                Padding="10"
+                BorderThickness="1"
+                BorderBrush="{StaticResource SecondaryBackgroundBrush}"
+                Background="White"
+                CornerRadius="8">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock Text="Поиск:" VerticalAlignment="Center"/>
+                    <TextBox Width="200"
+                             Margin="5,0,20,0"
+                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <TextBlock Text="Статус:" VerticalAlignment="Center"/>
+                    <ComboBox Width="150"
+                              Margin="5,0,0,0"
+                              ItemsSource="{Binding Statuses}"
+                              SelectedItem="{Binding SelectedStatus}" />
+                </StackPanel>
+
+                <DataGrid x:Name="OrdersGrid"
+                          Grid.Row="1"
+                          AutoGenerateColumns="False"
+                          ItemsSource="{Binding Orders}"
+                          SelectedItem="{Binding SelectedOrder}"
+                          IsReadOnly="True"
+                          MouseDoubleClick="OrdersGrid_DoubleClick">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="№"
+                                            Binding="{Binding Id}"
+                                            Width="60" />
+                        <DataGridTextColumn Header="Дата"
+                                            Binding="{Binding Date}"
+                                            Width="120" />
+                        <DataGridTextColumn Header="Клиент"
+                                            Binding="{Binding ClientName}"
+                                            Width="200" />
+                        <DataGridTextColumn Header="Позиции"
+                                            Binding="{Binding ItemsCount}"
+                                            Width="80" />
+                        <DataGridTextColumn Header="Сумма, ₽"
+                                            Binding="{Binding TotalAmount}"
+                                            Width="120" />
+                        <DataGridTextColumn Header="Статус"
+                                            Binding="{Binding Status}"
+                                            Width="150" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

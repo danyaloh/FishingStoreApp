@@ -1,0 +1,109 @@
+<Page x:Class="FishingStoreApp.Views.AdminProductListPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Список товаров (администратор)">
+
+    <Grid Background="{StaticResource MainBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Список товаров (администратор)"
+                   Margin="20,10,20,10"
+                   FontSize="20"
+                   FontWeight="Bold"/>
+
+        <Border Grid.Row="1"
+                Margin="20"
+                Padding="10"
+                BorderThickness="1"
+                BorderBrush="{StaticResource SecondaryBackgroundBrush}"
+                Background="White"
+                CornerRadius="8">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding Products}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="0,0,0,10"
+                                    Padding="10"
+                                    BorderThickness="1"
+                                    BorderBrush="#DDDDDD"
+                                    CornerRadius="6"
+                                    Background="{Binding Converter={StaticResource ProductBackgroundConverter}}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="110"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="170"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Image Source="/picture.png"
+                                           Width="100"
+                                           Height="100"
+                                           Stretch="Uniform"
+                                           Margin="0,0,10,0"/>
+
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{Binding Name}"
+                                                   FontSize="16"
+                                                   FontWeight="Bold" />
+                                        <TextBlock Text="{Binding Category.Name}"
+                                                   Foreground="Gray"
+                                                   Margin="0,2,0,0"/>
+                                        <TextBlock Text="{Binding Description}"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,5,0,0"/>
+                                        <TextBlock Text="{Binding Manufacturer.Name}"
+                                                   Margin="0,5,0,0"/>
+                                        <TextBlock Text="{Binding Supplier.Name}"
+                                                   Foreground="Gray"/>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="2"
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Price, StringFormat='{}{0} ₽'}"
+                                                   FontSize="16"
+                                                   FontWeight="Bold"
+                                                   HorizontalAlignment="Right"/>
+                                        <TextBlock Text="{Binding Unit}"
+                                                   HorizontalAlignment="Right"/>
+
+                                        <TextBlock Text="{Binding QuantityInStock, StringFormat='На складе: {0}'}"
+                                                   Margin="0,5,0,0"
+                                                   HorizontalAlignment="Right"/>
+
+                                        <TextBlock Text="{Binding DiscountPercent, StringFormat='Скидка: {0}%'}"
+                                                   Margin="0,2,0,0"
+                                                   Foreground="Red"
+                                                   HorizontalAlignment="Right"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="20,0,20,10">
+            <Button Content="Добавить"
+                    Width="100"
+                    Margin="0,0,10,0"
+                    Command="{Binding AddCommand}"/>
+            <Button Content="Изменить"
+                    Width="100"
+                    Margin="0,0,10,0"
+                    Command="{Binding EditCommand}"/>
+            <Button Content="Удалить"
+                    Width="100"
+                    Command="{Binding DeleteCommand}"/>
+        </StackPanel>
+    </Grid>
+</Page>

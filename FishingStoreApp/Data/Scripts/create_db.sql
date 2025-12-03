@@ -1,0 +1,69 @@
+-- USERS
+CREATE TABLE IF NOT EXISTS Users (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    Login TEXT NOT NULL UNIQUE,
+    PasswordHash TEXT NOT NULL,
+    FullName TEXT NOT NULL,
+    Role INTEGER NOT NULL
+);
+
+-- CATEGORIES
+CREATE TABLE IF NOT EXISTS Categories (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    Name TEXT NOT NULL
+);
+
+-- MANUFACTURERS
+CREATE TABLE IF NOT EXISTS Manufacturers (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    Name TEXT NOT NULL
+);
+
+-- SUPPLIERS
+CREATE TABLE IF NOT EXISTS Suppliers (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    Name TEXT NOT NULL,
+    Address TEXT,
+    Phone TEXT
+);
+
+-- PRODUCTS
+CREATE TABLE IF NOT EXISTS Products (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    Article TEXT NOT NULL,
+    Name TEXT NOT NULL,
+    CategoryId INTEGER,
+    Description TEXT,
+    ManufacturerId INTEGER,
+    SupplierId INTEGER,
+    Price REAL NOT NULL,
+    Unit TEXT NOT NULL,
+    QuantityInStock INTEGER NOT NULL,
+    DiscountPercent REAL,
+    ImagePath TEXT,
+
+    FOREIGN KEY (CategoryId) REFERENCES Categories(Id),
+    FOREIGN KEY (ManufacturerId) REFERENCES Manufacturers(Id),
+    FOREIGN KEY (SupplierId) REFERENCES Suppliers(Id)
+);
+
+-- ORDERS
+CREATE TABLE IF NOT EXISTS Orders (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    Status INTEGER NOT NULL,
+    PickupAddress TEXT NOT NULL,
+    OrderDate TEXT NOT NULL,
+    DeliveryDate TEXT
+);
+
+-- ORDER ITEMS
+CREATE TABLE IF NOT EXISTS OrderItems (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    OrderId INTEGER NOT NULL,
+    ProductId INTEGER NOT NULL,
+    Quantity INTEGER NOT NULL,
+    Price REAL NOT NULL,
+
+    FOREIGN KEY (OrderId) REFERENCES Orders(Id),
+    FOREIGN KEY (ProductId) REFERENCES Products(Id)
+);

@@ -1,0 +1,11 @@
+<Page x:Class="FishingStoreApp.Views.Admin.AdminOrdersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Заказы (администратор)">
+    <Grid Background="White">
+        <TextBlock Text="Заказы (администратор)"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   FontSize="24"/>
+    </Grid>
+</Page>
